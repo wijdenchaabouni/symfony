@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Disponibilités{% endblock %}
+
+{% block body %}
+<h2>Liste des disponibilités</h2>
+<a href="{{ path('app_disponibilite_new') }}" class="btn btn-primary mb-3">Ajouter Disponibilité</a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Medecin</th>
+            <th>Date / Heure</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for dispo in disponibilites %}
+            <tr>
+                <td>{{ dispo.medecin.nom }}</td>
+                <td>{{ dispo.dateHeure|date('d/m/Y H:i') }}</td>
+                <td>{{ dispo.status }}</td>
+                <td>
+                    <a href="{{ path('app_disponibilite_edit', {id: dispo.id}) }}" class="btn btn-sm btn-warning">Modifier</a>
+                    <a href="{{ path('app_disponibilite_delete', {id: dispo.id}) }}" class="btn btn-sm btn-danger">Supprimer</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">Aucune disponibilité trouvée.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle Disponibilité{% endblock %}
+
+{% block body %}
+<h2>Ajouter une disponibilité</h2>
+{{ form_start(form) }}
+    {{ form_row(form.medecin) }}
+    {{ form_row(form.dateHeure) }}
+    {{ form_row(form.status) }}
+<button type="submit" class="btn btn-success mt-3">Enregistrer</button>
+{{ form_end(form) }}
+{% endblock %}
